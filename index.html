@@ -235,7 +235,14 @@ nom.textContent=p[0];
 
 const prix=document.createElement("p");
 prix.className="prix";
-prix.textContent=p[0]==="Chaises Napoléon blanches"?"À partir de "+p[1]+" € / journée ou week-end":"À partir de "+p[1]+" € / 24 h";
+if(p[5]?.length){
+ const duree=p[0]==="Chaises Napoléon blanches"?"Journée ou week-end":"24 h";
+ prix.style.fontSize="17px";
+ prix.style.whiteSpace="pre-line";
+ prix.textContent=duree+"\n"+p[5].map(opt=>opt.label.split(" : ")[0]+" — "+opt.prix+" €").join("\n");
+}else{
+ prix.textContent=p[1]+" € / 24 h";
+}
 
 const categorie=document.createElement("span");
 categorie.className="categorie";
@@ -282,7 +289,7 @@ function mettreAJourFormules(){
 function afficherPrixFormule(){
  const p=produits[Number(materiel.value)];
  const opt=(p[5]||[])[Number(formule.value)||0];
- prixFormule.textContent=opt?"Tarif indiqué : "+opt.prix+" € (hors livraison et options).":"";
+ prixFormule.textContent=opt?opt.prix+" € / "+(p[0]==="Chaises Napoléon blanches"?"journée ou week-end":"24 h")+" (hors livraison et options).":"";
 }
 formule.addEventListener("change",afficherPrixFormule);
 mettreAJourFormules();
