@@ -36,7 +36,7 @@ a{color:var(--blue)}
 </style>
 </head>
 <body>
-<header><h1>BAT LOCATION HERBLAY</h1><p>Gestion privée des réservations — 31 matériels</p></header>
+<header><h1>BAT LOCATION HERBLAY</h1><p>Gestion privée des réservations — 32 matériels</p></header>
 <main>
 <section id="connexion-section">
   <h2>🔐 Connexion administrateur</h2>
@@ -53,7 +53,7 @@ a{color:var(--blue)}
 </section>
 <section id="gestion-entete" hidden>
   <div class="ligne"><div><h2>Mes réservations confirmées</h2><p class="info" id="compte-connecte"></p></div><button id="deconnexion" class="secondaire" type="button">Se déconnecter</button></div>
-  <div class="notice">Les réservations enregistrées ici sont transmises à Supabase. Sur le calendrier client, les dates concernées apparaîtront en rouge à la prochaine actualisation.</div>
+  <div class="notice">Les réservations enregistrées ici sont transmises à Supabase. Les jours concernés apparaîtront en rouge avec les heures, les quantités et les chiffres réservés. Aucun client ne peut confirmer lui-même une réservation.</div>
 </section>
 <section id="ajout-section" hidden>
   <h2>➕ Ajouter une réservation confirmée</h2>
@@ -61,10 +61,16 @@ a{color:var(--blue)}
     <label for="materiel">Matériel loué</label>
     <select id="materiel" required></select>
     <div class="grid">
-      <div><label for="debut">Date de début</label><input id="debut" type="date" required></div>
-      <div><label for="fin">Date de fin (incluse)</label><input id="fin" type="date" required></div>
+      <div><label for="debut">Date de retrait</label><input id="debut" type="date" required></div>
+      <div><label for="heure-debut">Heure de retrait (Paris)</label><select id="heure-debut" required></select></div>
+      <div><label for="fin">Date de retour</label><input id="fin" type="date" required></div>
+      <div><label for="heure-fin">Heure de retour (Paris)</label><select id="heure-fin" required></select></div>
     </div>
-    <button type="submit" id="ajout-bouton">Confirmer et bloquer les dates</button>
+    <div id="formule-wrap" hidden><label for="formule">Formule confirmée</label><select id="formule"></select></div>
+    <div id="quantite-wrap"><label for="quantite" id="quantite-label">Quantité effectivement louée</label><input id="quantite" type="number" min="1" max="99" value="1" required></div>
+    <div id="chiffres-wrap" hidden><label for="chiffres">Chiffre(s) effectivement loué(s)</label><input id="chiffres" type="text" inputmode="numeric" pattern="[0-9]{1,6}" maxlength="6" placeholder="Ex. 10, 18, 30, 40, 50, 80"><label><input id="happy" type="checkbox" style="width:auto;min-height:auto"> Enseigne Happy Birthday incluse</label></div>
+    <p class="info">Saisis uniquement les informations sur le matériel et le créneau. Aucun nom ni numéro de client : ces disponibilités sont publiques.</p>
+    <button type="submit" id="ajout-bouton">Confirmer et bloquer le créneau</button>
   </form>
   <p id="form-message" role="status"></p>
 </section>
@@ -130,7 +136,31 @@ PRODUITS.forEach((nom,i)=>{
  const opt=document.createElement("option");opt.value=String(i);opt.textContent=nom;materiel.append(opt);
  const opt2=document.createElement("option");opt2.value=String(i);opt2.textContent=nom;filtre.append(opt2);
 });
-function dateLocale(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");}
+function dateLocale(){return new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Paris",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());}
+
+const debutIntervalle=r=>r.date_debut+'T'+(r.heure_debut?.slice(0,5)||'00:00');
+const lendemain=d=>new Date(Date.parse(d+'T12:00:00Z')+86400000).toISOString().slice(0,10);
+const finIntervalle=r=>r.heure_fin?r.date_fin+'T'+r.heure_fin.slice(0,5):lendemain(r.date_fin)+'T00:00';
+const chevauche=(a,b)=>debutIntervalle(a)<finIntervalle(b)&&finIntervalle(a)>debutIntervalle(b);
+const groupeMobilier=[24,25,26],groupeChiffres=[11,28];
+function lie(a,b){return a.materiel_id===b.materiel_id||(groupeMobilier.includes(a.materiel_id)&&groupeMobilier.includes(b.materiel_id))||(groupeChiffres.includes(a.materiel_id)&&groupeChiffres.includes(b.materiel_id))}
+function chiffresCommuns(a,b){return !!(a.chiffres&&b.chiffres&&[...a.chiffres].some(n=>b.chiffres.includes(n)))}
+function resumeReservation(r){return (r.heure_debut&&r.heure_fin?'Du '+r.date_debut+' à '+r.heure_debut.slice(0,5)+' au '+r.date_fin+' à '+r.heure_fin.slice(0,5):'Du '+r.date_debut+' au '+r.date_fin+' (journées entières)')+(r.quantite?' · quantité : '+r.quantite:'')+(r.chiffres?' · chiffres : '+r.chiffres:'')+(r.formule?' · '+r.formule:'')}
+
+const formules={26:[["4 personnes : 1 table + 4 chaises",4],["6 personnes : 1 table + 6 chaises",6],["12 personnes : 2 tables + 12 chaises",12],["18 personnes : 3 tables + 18 chaises",18],["20 personnes : 4 tables + 20 chaises",20],["24 personnes : 4 tables + 24 chaises",24],["Autre pack",0]],28:[["Pack Essentiel",1],["Pack Complet + 2 chiffres géants",1],["Pack Premium + 2 chiffres géants",1]]};
+for(let i=0;i<48;i++){const t=String(Math.floor(i/2)).padStart(2,"0")+":"+(i%2?"30":"00");el("heure-debut").add(new Option(t,t));el("heure-fin").add(new Option(t,t));}
+el("heure-debut").value="10:00";el("heure-fin").value="10:00";
+function actualiserFormule(){const id=Number(materiel.value),f=el("formule").value;
+ const chiffres=id===11||(id===28&&f.includes("chiffres"));
+ el("chiffres-wrap").hidden=!chiffres;el("chiffres").required=chiffres;el("quantite-wrap").hidden=id===11;
+ el("quantite-label").textContent=id===26?"Nombre de personnes":id===24?"Nombre de chaises":id===25?"Nombre de tables":"Quantité effectivement louée";
+ if(id===26){const n=formules[id].find(x=>x[0]===f)?.[1];if(n)el("quantite").value=n;el("quantite").readOnly=!!n}else el("quantite").readOnly=false;
+ if(!chiffres){el("chiffres").value="";el("happy").checked=false}
+}
+function actualiserMateriel(){const id=Number(materiel.value);el("quantite").value=1;el("formule").replaceChildren();el("formule-wrap").hidden=!formules[id];for(const v of formules[id]||[])el("formule").add(new Option(v[0],v[0]));actualiserFormule()}
+materiel.addEventListener("change",actualiserMateriel);el("formule").addEventListener("change",actualiserFormule);actualiserMateriel();
+el("debut").addEventListener("change",()=>{const d=el("debut").value;if(d){el("fin").min=d;el("fin").value=lendemain(d);el("heure-fin").value=el("heure-debut").value}});
+el("heure-debut").addEventListener("change",()=>{el("heure-fin").value=el("heure-debut").value});
 function afficherStatut(id,texte,type=""){el(id).textContent=texte;el(id).className=type;}
 function changerInterface(estConnecte,email=""){
  connecte=estConnecte;
@@ -182,7 +212,7 @@ el("deconnexion").addEventListener("click",async()=>{
 });
 async function obtenirReservations(){
  const {data,error}=await client.from("reservations")
-  .select("id,materiel_id,date_debut,date_fin")
+  .select("id,materiel_id,date_debut,date_fin,heure_debut,heure_fin,quantite,chiffres,formule")
   .order("date_debut",{ascending:true}).limit(1000);
  if(error)throw error;
  if(!Array.isArray(data))throw new Error("Réponse de la base de données incorrecte.");
@@ -210,34 +240,41 @@ function afficherListe(){
  lignes.forEach(r=>{
   const bloc=document.createElement("article");bloc.className="item";
   const nom=document.createElement("strong");nom.textContent=PRODUITS[r.materiel_id]||("Matériel n°"+r.materiel_id);
-  const dates=document.createElement("p");dates.textContent="Du "+r.date_debut+" au "+r.date_fin+" (inclus)";
+  const dates=document.createElement("p");dates.textContent=resumeReservation(r);
   const bouton=document.createElement("button");bouton.type="button";bouton.className="danger";
   bouton.textContent="Annuler cette réservation";
   bouton.onclick=()=>supprimerReservation(r);
   bloc.append(nom,dates,bouton);liste.append(bloc);
  });
 }
-function chevauche(a,b){return a.date_debut<=b.date_fin&&a.date_fin>=b.date_debut;}
+
 el("reservation-form").addEventListener("submit",async event=>{
  event.preventDefault();if(!connecte||!client||enCours)return;
- const d=el("debut").value,f=el("fin").value,id=Number(materiel.value);
- if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||!/^\d{4}-\d{2}-\d{2}$/.test(f)||f<d||d<dateLocale()||!Number.isInteger(id)||id<0||id>=PRODUITS.length){
-  afficherStatut("form-message","Choisis un matériel et des dates valides à partir d'aujourd'hui.","erreur");return;
+ const d=el("debut").value,f=el("fin").value,id=Number(materiel.value),hd=el("heure-debut").value,hf=el("heure-fin").value;
+ const chiffres=el("chiffres-wrap").hidden?null:el("chiffres").value.trim();
+ const quantite=id===11?(chiffres?.length||0):Number(el("quantite").value);
+ let formule=el("formule-wrap").hidden?null:el("formule").value;
+ if(!el("chiffres-wrap").hidden&&el("happy").checked)formule=(formule?formule+" · ":"")+"Happy Birthday";
+ const essai={materiel_id:id,date_debut:d,date_fin:f,heure_debut:hd,heure_fin:hf,quantite,chiffres,formule};
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||!/^\d{4}-\d{2}-\d{2}$/.test(f)||d<dateLocale()||debutIntervalle(essai)>=finIntervalle(essai)||!Number.isInteger(id)||id<0||id>=PRODUITS.length||!Number.isInteger(quantite)||quantite<1||quantite>99||(!el("chiffres-wrap").hidden&&!/^\d{1,6}$/.test(chiffres||""))||(id===28&&chiffres&&chiffres.length!==2)){
+  afficherStatut("form-message","Vérifie les dates, les créneaux, la quantité et les chiffres souhaités.","erreur");return;
  }
- if(!confirm("Confirmer la réservation de « "+PRODUITS[id]+" » du "+d+" au "+f+" ?"))return;
  enCours=true;el("ajout-bouton").disabled=true;
  afficherStatut("form-message","Vérification des disponibilités...");
  try{
-  // Dernière lecture pour réduire le risque de double réservation.
   const nouvelles=await obtenirReservations();
-  const essai={date_debut:d,date_fin:f};
-  if(nouvelles.some(r=>r.materiel_id===id&&chevauche(essai,r))){
-   throw new Error("Ce matériel est déjà réservé sur une partie de cette période.");
-  }
-  const {error}=await client.from("reservations").insert({materiel_id:id,date_debut:d,date_fin:f});
+  const conflits=nouvelles.filter(r=>lie(essai,r)&&chevauche(essai,r));
+  const multi=[1,11,24,25,26,28].includes(id);
+  if(!multi&&conflits.length)throw new Error("Ce matériel est déjà réservé sur une partie de ce créneau. Choisis une autre heure ou date.");
+  const directs=conflits.filter(r=>chiffresCommuns(essai,r));
+  if(directs.length)throw new Error("Un des chiffres souhaités est déjà réservé sur ce créneau. Choisis une autre combinaison ou période.");
+  const pertinents=conflits.filter(r=>!(chiffres&&r.chiffres&&!chiffresCommuns(essai,r)&&id===11&&r.materiel_id!==28));
+  if(pertinents.length&&!confirm("Une ou plusieurs réservations se chevauchent :\n"+pertinents.map(r=>PRODUITS[r.materiel_id]+" : "+resumeReservation(r)).join("\n")+"\n\nConfirme uniquement si le stock restant (y compris les tables, chaises et chiffres partagés) est réellement suffisant.")){afficherStatut("form-message","Réservation non ajoutée. Vérifie le stock ou choisis un autre créneau.","erreur");return;}
+  if(!confirm("Confirmer « "+PRODUITS[id]+" » ?\n"+resumeReservation(essai))){afficherStatut("form-message","Confirmation annulée.");return;}
+  const {error}=await client.from("reservations").insert(essai);
   if(error)throw error;
-  afficherStatut("form-message","Réservation confirmée et enregistrée dans Supabase. Les dates seront rouges sur le calendrier client après actualisation.","succes");
-  el("debut").value="";el("fin").value="";
+  afficherStatut("form-message","Réservation confirmée et enregistrée dans Supabase. Les heures et quantités seront visibles sur le calendrier client après actualisation.","succes");
+  el("debut").value="";el("fin").value="";actualiserMateriel();
   await chargerReservations();
  }catch(err){afficherStatut("form-message","Réservation non ajoutée : "+erreurLisible(err),"erreur");}
  finally{enCours=false;el("ajout-bouton").disabled=false;}
@@ -245,13 +282,13 @@ el("reservation-form").addEventListener("submit",async event=>{
 async function supprimerReservation(r){
  if(!connecte||!client||enCours)return;
  const nom=PRODUITS[r.materiel_id]||("Matériel n°"+r.materiel_id);
- if(!confirm("Annuler la réservation « "+nom+" » du "+r.date_debut+" au "+r.date_fin+" ?"))return;
+ if(!confirm("Annuler la réservation « "+nom+" » ?\n"+resumeReservation(r)))return;
  enCours=true;afficherStatut("gestion-message","Annulation en cours...");
  try{
   const {error}=await client.from("reservations").delete().eq("id",r.id);
   if(error)throw error;
   await chargerReservations();
-  afficherStatut("gestion-message","Réservation annulée. La date redeviendra disponible sur le calendrier client à l'actualisation.","succes");
+  afficherStatut("gestion-message","Réservation annulée. Le calendrier client sera recalculé à l'actualisation.","succes");
  }catch(err){afficherStatut("gestion-message","Impossible d'annuler la réservation : "+erreurLisible(err),"erreur");}
  finally{enCours=false;}
 }
@@ -262,3 +299,4 @@ preparer();
 </script>
 </body>
 </html>
+
