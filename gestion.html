@@ -68,7 +68,7 @@ a{color:var(--blue)}
     </div>
     <div id="formule-wrap" hidden><label for="formule">Formule confirmée</label><select id="formule"></select></div>
     <div id="quantite-wrap"><label for="quantite" id="quantite-label">Quantité effectivement louée</label><input id="quantite" type="number" min="1" max="99" value="1" required></div>
-    <div id="chiffres-wrap" hidden><label for="chiffres">Chiffre(s) effectivement loué(s)</label><input id="chiffres" type="text" inputmode="numeric" pattern="[0-9]{1,6}" maxlength="6" placeholder="Ex. 10, 18, 30, 40, 50, 80"><label><input id="happy" type="checkbox" style="width:auto;min-height:auto"> Enseigne Happy Birthday incluse</label></div>
+    <div id="chiffres-wrap" hidden><label for="chiffres">Chiffre(s) effectivement loué(s)</label><input id="chiffres" type="text" inputmode="numeric" pattern="[0-9]{1,6}" maxlength="6" placeholder="Ex. 10, 18, 30, 40, 50, 80"><label><input id="happy" type="checkbox" style="width:auto;min-height:auto"> <span id="happy-label">Option Happy Birthday (+5 €)</span></label></div>
     <p class="info">Saisis uniquement les informations sur le matériel et le créneau. Aucun nom ni numéro de client : ces disponibilités sont publiques.</p>
     <button type="submit" id="ajout-bouton">Confirmer et bloquer le créneau</button>
   </form>
@@ -152,12 +152,12 @@ for(let i=0;i<48;i++){const t=String(Math.floor(i/2)).padStart(2,"0")+":"+(i%2?"
 el("heure-debut").value="10:00";el("heure-fin").value="10:00";
 function actualiserFormule(){const id=Number(materiel.value),f=el("formule").value;
  const chiffres=id===11||(id===28&&f.includes("chiffres"));
- el("chiffres-wrap").hidden=!chiffres;el("chiffres").required=chiffres;el("quantite-wrap").hidden=id===11;
+ el("happy-label").textContent=id===11?"Option Happy Birthday (+5 € par location)":"Enseigne Happy Birthday comprise dans le pack";el("chiffres-wrap").hidden=!chiffres;el("chiffres").required=chiffres;el("quantite-wrap").hidden=id===11;
  el("quantite-label").textContent=id===26?"Nombre de personnes":id===24?"Nombre de chaises":id===25?"Nombre de tables":"Quantité effectivement louée";
  if(id===26){const n=formules[id].find(x=>x[0]===f)?.[1];if(n)el("quantite").value=n;el("quantite").readOnly=!!n}else el("quantite").readOnly=false;
  if(!chiffres){el("chiffres").value="";el("happy").checked=false}
 }
-function actualiserMateriel(){const id=Number(materiel.value);el("quantite").value=1;el("formule").replaceChildren();el("formule-wrap").hidden=!formules[id];for(const v of formules[id]||[])el("formule").add(new Option(v[0],v[0]));actualiserFormule()}
+function actualiserMateriel(){const id=Number(materiel.value);el("happy").checked=false;el("quantite").value=1;el("formule").replaceChildren();el("formule-wrap").hidden=!formules[id];for(const v of formules[id]||[])el("formule").add(new Option(v[0],v[0]));actualiserFormule()}
 materiel.addEventListener("change",actualiserMateriel);el("formule").addEventListener("change",actualiserFormule);actualiserMateriel();
 el("debut").addEventListener("change",()=>{const d=el("debut").value;if(d){el("fin").min=d;el("fin").value=lendemain(d);el("heure-fin").value=el("heure-debut").value}});
 el("heure-debut").addEventListener("change",()=>{el("heure-fin").value=el("heure-debut").value});
@@ -254,7 +254,7 @@ el("reservation-form").addEventListener("submit",async event=>{
  const chiffres=el("chiffres-wrap").hidden?null:el("chiffres").value.trim();
  const quantite=id===11?(chiffres?.length||0):Number(el("quantite").value);
  let formule=el("formule-wrap").hidden?null:el("formule").value;
- if(!el("chiffres-wrap").hidden&&el("happy").checked)formule=(formule?formule+" · ":"")+"Happy Birthday";
+ if(!el("chiffres-wrap").hidden&&el("happy").checked)formule=(formule?formule+" · ":"")+(id===11?"Happy Birthday (+5 €)":"Happy Birthday (comprise dans le pack)");
  const essai={materiel_id:id,date_debut:d,date_fin:f,heure_debut:hd,heure_fin:hf,quantite,chiffres,formule};
  if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||!/^\d{4}-\d{2}-\d{2}$/.test(f)||d<dateLocale()||debutIntervalle(essai)>=finIntervalle(essai)||!Number.isInteger(id)||id<0||id>=PRODUITS.length||!Number.isInteger(quantite)||quantite<1||quantite>99||(!el("chiffres-wrap").hidden&&!/^\d{1,6}$/.test(chiffres||""))||(id===28&&chiffres&&chiffres.length!==2)){
   afficherStatut("form-message","Vérifie les dates, les créneaux, la quantité et les chiffres souhaités.","erreur");return;
