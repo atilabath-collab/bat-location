@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://atilabath-collab.github.io/bat-location/</loc>
-  </url>
-  <url><loc>https://atilabath-collab.github.io/bat-location/decoration-evenementielle-herblay.html</loc></url>
+<url><loc>https://atilabath-collab.github.io/bat-location/</loc></url>
+<url><loc>https://atilabath-collab.github.io/bat-location/decoration-evenementielle-herblay.html</loc></url>
+<url><loc>https://atilabath-collab.github.io/bat-location/location-shampouineuse-herblay.html</loc></url>
 </urlset>
-
