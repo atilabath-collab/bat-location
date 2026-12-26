@@ -1,10 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url><loc>https://atilabath-collab.github.io/bat-location/</loc></url>
-  <url><loc>https://atilabath-collab.github.io/bat-location/decoration-evenementielle-herblay.html</loc></url>
-  <url><loc>https://atilabath-collab.github.io/bat-location/location-shampouineuse-herblay.html</loc></url>
-  <url><loc>https://atilabath-collab.github.io/bat-location/location-plaque-vibrante-herblay.html</loc></url>
-  <url><loc>https://atilabath-collab.github.io/bat-location/location-ponceuse-girafe-herblay.html</loc></url>
-  <url><loc>https://atilabath-collab.github.io/bat-location/location-tables-chaises-herblay.html</loc></url>
-  <url><loc>https://atilabath-collab.github.io/bat-location/location-camera-thermique-herblay.html</loc></url>
+  <url><loc>https://atilabath-collab.github.io/bat-location/location-shampouineuse-herblay.html</loc><image:image><image:loc>https://atilabath-collab.github.io/bat-location/photos/catalogue-00.webp</image:loc></image:image></url>
+  <url><loc>https://atilabath-collab.github.io/bat-location/location-plaque-vibrante-herblay.html</loc><image:image><image:loc>https://atilabath-collab.github.io/bat-location/photos/catalogue-01.webp</image:loc></image:image></url>
+  <url><loc>https://atilabath-collab.github.io/bat-location/location-fendeuse-bois-herblay.html</loc><image:image><image:loc>https://atilabath-collab.github.io/bat-location/photos/catalogue-02.webp</image:loc></image:image></url>
+  <url><loc>https://atilabath-collab.github.io/bat-location/location-broyeur-vegetaux-herblay.html</loc><image:image><image:loc>https://atilabath-collab.github.io/bat-location/photos/catalogue-03.webp</image:loc></image:image></url>
+  <url><loc>https://atilabath-collab.github.io/bat-location/location-taille-haie-telescopique-herblay.html</loc><image:image><image:loc>https://atilabath-collab.github.io/bat-location/photos/catalogue-04.webp</image:loc></image:image></url>
+  <url><loc>https://atilabath-collab.github.io/bat-location/location-nettoyeur-haute-pression-herblay.html</loc><image:image><image:loc>https://atilabath-collab.github.io/bat-location/photos/catalogue-05.webp</image:loc></image:image></url>
+  <url><loc>https://atilabath-collab.github.io/bat-location/location-echelle-multifonction-herblay.html</loc><image:image><image:loc>https://atilabath-collab.github.io/bat-location/photos/catalogue-06.webp</image:loc></image:image></url>
+  <url><loc>https://atilabath-collab.github.io/bat-location/location-brouette-herblay.html</loc><image:image><image:loc>https://atilabath-collab.github.io/bat-location/photos/catalogue-07.webp</image:loc></image:image></url>
+  <url><loc>https://atilabath-collab.github.io/bat-location/location-perceuse-percussion-herblay.html</loc><image:image><image:loc>https://atilabath-collab.github.io/bat-location/photos/catalogue-08.webp</image:loc></image:image></url>
+  <url><loc>https://atilabath-collab.github.io/bat-location/location-ponceuse-vibrante-herblay.html</loc><image:image><image:loc>https://atilabath-collab.github.io/bat-location/photos/catalogue-09.webp</image:loc></image:image></url>
+  <url><loc>https://atilabath-collab.github.io/bat-location/location-camera-inspection-endoscopique-herblay.html</loc><image:image><image:loc>https://atilabath-collab.github.io/bat-location/photos/catalogue-10.webp</image:loc></image:image></url>
+  <url><loc>https://atilabath-collab.github.io/bat-location/location-chiffres-lumineux-herblay.html</loc><image:image><image:loc>https://atilabath-collab.github.io/bat-location/photos/catalogue-11.webp</image:loc></image:image></url>
+  <url><loc>https://atilabath-collab.github.io/bat-location/location-perceuse-visseuse-herblay.html</loc><image:image><image:loc>https://atilabath-collab.github.io/bat-location/photos/catalogue-12.webp</image:loc></image:image></url>
+  <url><loc>https://atilabath-collab.github.io/bat-location/location-ponceuse-girafe-herblay.html</loc><image:image><image:loc>https://atilabath-collab.github.io/bat-location/photos/catalogue-13.webp</image:loc></image:image></url>
+  <url><loc>https://atilabath-collab.github.io/bat-location/location-meuleuse-angle-herblay.html</loc><image:image><image:loc>https://atilabath-collab.github.io/bat-location/photos/catalogue-14.webp</image:loc></image:image></url>
+  <url><loc>https://atilabath-collab.github.io/bat-location/location-niveau-laser-herblay.html</loc><image:image><image:loc>https://atilabath-collab.github.io/bat-location/photos/catalogue-15.webp</image:loc></image:image></url>
+  <url><loc>https://atilabath-collab.github.io/bat-location/location-ponceuse-polisseuse-herblay.html</loc><image:image><image:loc>https://atilabath-collab.github.io/bat-location/photos/catalogue-16.webp</image:loc></image:image></url>
+  <url><loc>https://atilabath-collab.github.io/bat-location/location-scie-sabre-herblay.html</loc><image:image><image:loc>https://atilabath-collab.github.io/bat-location/photos/catalogue-17.webp</image:loc></image:image></url>
+  <url><loc>https://atilabath-collab.github.io/bat-location/location-marteau-piqueur-herblay.html</loc><image:image><image:loc>https://atilabath-collab.github.io/bat-location/photos/catalogue-18.webp</image:loc></image:image></url>
+  <url><loc>https://atilabath-collab.github.io/bat-location/location-detecteur-thermique-herblay.html</loc><image:image><image:loc>https://atilabath-collab.github.io/bat-location/photos/catalogue-19.webp</image:loc></image:image></url>
+  <url><loc>https://atilabath-collab.github.io/bat-location/location-secateur-electrique-herblay.html</loc><image:image><image:loc>https://atilabath-collab.github.io/bat-location/photos/catalogue-20.webp</image:loc></image:image></url>
+  <url><loc>https://atilabath-collab.github.io/bat-location/location-souffleur-aspirateur-feuilles-herblay.html</loc><image:image><image:loc>https://atilabath-collab.github.io/bat-location/photos/catalogue-21.webp</image:loc></image:image></url>
+  <url><loc>https://atilabath-collab.github.io/bat-location/location-aspirateur-eau-poussiere-herblay.html</loc><image:image><image:loc>https://atilabath-collab.github.io/bat-location/photos/catalogue-22.webp</image:loc></image:image></url>
+  <url><loc>https://atilabath-collab.github.io/bat-location/location-furet-deboucheur-canalisation-herblay.html</loc><image:image><image:loc>https://atilabath-collab.github.io/bat-location/photos/catalogue-23.webp</image:loc></image:image></url>
+  <url><loc>https://atilabath-collab.github.io/bat-location/location-chaises-napoleon-herblay.html</loc><image:image><image:loc>https://atilabath-collab.github.io/bat-location/photos/catalogue-24.webp</image:loc></image:image></url>
+  <url><loc>https://atilabath-collab.github.io/bat-location/location-tables-chaises-herblay.html</loc><image:image><image:loc>https://atilabath-collab.github.io/bat-location/photos/catalogue-25.jpg</image:loc></image:image></url>
+  <url><loc>https://atilabath-collab.github.io/bat-location/location-pack-tables-chaises-herblay.html</loc><image:image><image:loc>https://atilabath-collab.github.io/bat-location/photos/catalogue-26.jpg</image:loc></image:image></url>
+  <url><loc>https://atilabath-collab.github.io/bat-location/location-distributeur-boissons-herblay.html</loc><image:image><image:loc>https://atilabath-collab.github.io/bat-location/photos/catalogue-27.webp</image:loc></image:image></url>
+  <url><loc>https://atilabath-collab.github.io/bat-location/decoration-evenementielle-herblay.html</loc><image:image><image:loc>https://atilabath-collab.github.io/bat-location/backdrop-arches-blanches.webp</image:loc></image:image></url>
+  <url><loc>https://atilabath-collab.github.io/bat-location/location-akai-mpc-one-herblay.html</loc><image:image><image:loc>https://atilabath-collab.github.io/bat-location/photos/catalogue-29.webp</image:loc></image:image></url>
+  <url><loc>https://atilabath-collab.github.io/bat-location/location-porte-velos-herblay.html</loc><image:image><image:loc>https://atilabath-collab.github.io/bat-location/photos/catalogue-30.webp</image:loc></image:image></url>
+  <url><loc>https://atilabath-collab.github.io/bat-location/location-camera-thermique-herblay.html</loc><image:image><image:loc>https://atilabath-collab.github.io/bat-location/photos/catalogue-31.jpg</image:loc></image:image></url>
 </urlset>
