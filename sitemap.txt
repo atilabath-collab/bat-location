@@ -32,3 +32,4 @@ https://atilabath-collab.github.io/bat-location/location-akai-mpc-one-herblay.ht
 https://atilabath-collab.github.io/bat-location/location-porte-velos-herblay.html
 https://atilabath-collab.github.io/bat-location/location-camera-thermique-herblay.html
 https://atilabath-collab.github.io/bat-location/galerie-packs-decoration.html
+https://atilabath-collab.github.io/bat-location/location-nettoyeur-vapeur-herblay.html
